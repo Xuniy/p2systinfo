@@ -9,7 +9,16 @@ TAS = $(addprefix $(BUILD_DIR)/part2/tas/,$(addsuffix _tas,$(PROGRAMS)))
 TATAS = $(addprefix $(BUILD_DIR)/part2/tatas/,$(addsuffix _tatas,$(PROGRAMS)))
 COMPARE = $(BUILD_DIR)/part2/compare_lock
 
-.PHONY: all test clean lock
+.PHONY: part1 plots all test clean lock
+
+part1: $(PART1)
+
+$(BUILD_DIR)/part1/%: src/part1/%.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) $< -o $@
+
+plots: $(GRAPHES)
+	python3 graphes/generate_plot.py
 
 all: $(PART1) $(TAS) $(TATAS) $(COMPARE)
 
