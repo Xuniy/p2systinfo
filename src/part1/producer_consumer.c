@@ -115,7 +115,6 @@ int main(int argc, char *argv[]) {
 
             pthread_mutex_lock(&mutex_buffer);
 
-            int valeur = buffer[wyjsc];
             wyjsc++; 
             if (wyjsc > 7){wyjsc = 0;}
 
