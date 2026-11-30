@@ -39,6 +39,7 @@ run_benchmark() {
             end_ns=$(date +%s%N)
             duration=$(awk "BEGIN { printf \"%.6f\", ($end_ns - $start_ns) / 1000000000 }")
             echo "$i,$j,$duration" >> "$csv"
+            echo "$i,$j,$duration"
         done
     done 
 }

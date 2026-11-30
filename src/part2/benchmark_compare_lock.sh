@@ -40,6 +40,7 @@ run_benchmark() {
                 'BEGIN { printf "%.6f", ns / 1000000000 }')
 
             echo "$n,$rep,$duration" >> "$csv"
+            echo "$n,$rep,$duration"
         done
     done
 }
