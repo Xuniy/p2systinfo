@@ -67,8 +67,14 @@ int main(int argc, char* argv[]) {
 
     for (int i = 0; i < num_philosophers; i++) {
         pthread_join(philosophers[i], NULL);
-        pthread_mutex_destroy(&forks[i]);
+        
     }
+
+     for (int i = 0; i < num_philosophers; i++) {
+
+        pthread_mutex_destroy(&forks[i]);
+
+     }
 
     free(forks);
     free(philosophers);

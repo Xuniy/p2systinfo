@@ -85,6 +85,10 @@ int main(int argc, char *argv[]) {
         }
 
         buffer[wejsc]= id;
+
+        int valeur = buffer[wyjsc];
+        (void)valeur;
+
         wejsc ++;
         if (wejsc > 7) {wejsc = 0;}
         nombre_production ++;
