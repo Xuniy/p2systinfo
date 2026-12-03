@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+// Même principe que la version avec mutex, mais on utilise nos verrous et sémaphores TATAS
 int buffer[8];
 tatas_t mutex_buffer;
 
@@ -27,8 +28,6 @@ int main(int argc, char *argv[]) {
     printf("Mauvais arguments");
     return 1;
 }
-    // argc : nombre d’arguments, nom du programme compris
-    // argv : tableau des arguments sous forme de chaînes de caractères
     char* tp1;
     char* tp2;
     long temp1 = strtol(argv[1],&tp1, 10);
@@ -37,9 +36,8 @@ int main(int argc, char *argv[]) {
     N_PRODU = (int) temp2;
 
     tatas_init(&mutex_buffer);
-    sem_tatas_init(&places_libres, 8); // 8 places disponibles
+    sem_tatas_init(&places_libres, 8);
     sem_tatas_init(&places_occupees, 0);
-          // Aucun élément à consommer
     pthread_t tproducteur[N_PRODU];
     pthread_t tconsommateur[N_CONSO];
     int les_ids[N_PRODU];

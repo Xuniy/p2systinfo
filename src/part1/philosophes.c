@@ -63,7 +63,7 @@ int main(int argc, char* argv[]) {
         }
         *id_ptr = i;
         pthread_create(&philosophers[i], NULL, philosopher, id_ptr);//On crée un thread pour chaque philosophe en lui passant son identifiant
-        free(id_ptr);//On libère la mémoire allouée pour l'identifiant du philosophe
+       
     }
 
     for (int i = 0; i < num_philosophers; i++) {

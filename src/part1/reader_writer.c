@@ -11,14 +11,13 @@ int N_WRITERS;
 int temp_ecriture = 0;
 int temp_lecture = 0;
 
-// Initialisation des mutex et sémaphores nécessaires
 pthread_mutex_t mutex_current_readers = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_current_writers = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_compteurs = PTHREAD_MUTEX_INITIALIZER;
 
-pthread_mutex_t z = PTHREAD_MUTEX_INITIALIZER; 
-sem_t wsem;        
-sem_t rsem;        
+pthread_mutex_t z = PTHREAD_MUTEX_INITIALIZER; // Un seul lecteur à la fois peut attendre sur rsem
+sem_t wsem;
+sem_t rsem;
 
 
 volatile size_t current_readers = 0;
@@ -79,29 +78,28 @@ void* reader(void* arg) {
             pthread_mutex_unlock(&mutex_compteurs);
             break;
         }
-        compteur_lecture++; // réserve une lecture avant de libérer le verrou
+        compteur_lecture++; // On réserve une lecture avant de libérer le mutex
         pthread_mutex_unlock(&mutex_compteurs);
         pthread_mutex_lock(&z);
-        // only one reader waiting on rsem
         sem_wait(&rsem);
         {
             pthread_mutex_lock(&mutex_current_readers);
             current_readers++;
             if (current_readers == 1) {
-                sem_wait(&wsem);
+                sem_wait(&wsem); // Le premier lecteur réserve la ressource pour tout le groupe
             }
             pthread_mutex_unlock(&mutex_current_readers);
         }
-        sem_post(&rsem);  // free next reader/writer
+        sem_post(&rsem);
         pthread_mutex_unlock(&z);
 
-        // read ressource...
+        // On simule la lecture, plusieurs lecteurs peuvent lire en même temps
         for (int i=0; i<10000; i++);
 
         pthread_mutex_lock(&mutex_current_readers);
         current_readers--;
         if (current_readers == 0) {
-            sem_post(&wsem);  // last reader
+            sem_post(&wsem); // Le dernier lecteur libère la ressource pour un écrivain
         }
         pthread_mutex_unlock(&mutex_current_readers);
     }
@@ -118,26 +116,23 @@ void* writer(void* arg) {
             pthread_mutex_unlock(&mutex_compteurs);
             break;
         }
-        compteur_ecrivain++; // réserve une écriture avant de libérer le verrou
+        compteur_ecrivain++; // On réserve une écriture avant de libérer le mutex
         pthread_mutex_unlock(&mutex_compteurs);
         pthread_mutex_lock(&mutex_current_writers);
-        // critical section - current_writers
         current_writers++;
         if (current_writers == 1) {
-            sem_wait(&rsem);
+            sem_wait(&rsem); // Le premier écrivain bloque les nouveaux lecteurs pour donner la priorité aux écrivains
         }
         pthread_mutex_unlock(&mutex_current_writers);
         sem_wait(&wsem);
-        // critical section, only one writer at a time
         
-        // write ressource...
+        // On simule l'écriture pendant que la ressource est réservée
         for (int i=0; i<10000; i++);
         sem_post(&wsem);
         pthread_mutex_lock(&mutex_current_writers);
-        // critical section - current_writers
         current_writers--;
         if (current_writers == 0) {
-            sem_post(&rsem);  // last writer
+            sem_post(&rsem); // Le dernier écrivain laisse les lecteurs entrer à nouveau
         }
         pthread_mutex_unlock(&mutex_current_writers);
     }
