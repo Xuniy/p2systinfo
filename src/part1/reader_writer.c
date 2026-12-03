@@ -11,13 +11,15 @@ int N_WRITERS;
 int temp_ecriture = 0;
 int temp_lecture = 0;
 
+// Initialisation des mutex et sémaphores nécessaires
 pthread_mutex_t mutex_current_readers = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_current_writers = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_compteurs = PTHREAD_MUTEX_INITIALIZER;
 
-pthread_mutex_t z = PTHREAD_MUTEX_INITIALIZER; // only one waiting reader
-sem_t wsem;        // exclusive access to the ressource (init at 1)
-sem_t rsem;        // to block readers (init at 1)
+pthread_mutex_t z = PTHREAD_MUTEX_INITIALIZER; 
+sem_t wsem;        
+sem_t rsem;        
+
 
 volatile size_t current_readers = 0;
 volatile size_t current_writers = 0;

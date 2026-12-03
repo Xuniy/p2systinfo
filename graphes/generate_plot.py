@@ -5,10 +5,24 @@ from pathlib import Path
 RESULT_DIR = "results"
 OUTPUT_DIR = "results"
 
+"""
+Entrée : chemin csv de benchmark
+Sortie : DataFrame (de panda)
+Fonction qui transforme les données de csv en objet exploitable pour matplotlib
+"""
 def make_stats(csv_path):
     df = pd.read_csv(csv_path)
     stats_df = df.groupby("threads")["duration_sec"].agg(mean="mean", std="std").reset_index().sort_values("threads")
     return stats_df
+
+
+"""
+Entrée : noms_fichiers, noms des graphes, versions des graphes 
+Sortie : Void
+Création de graphes pour chaque problème du projet avec les 3 versions (POSIX, TAS, TATAS) + graphe 
+Compare Lock
+
+"""
 
 def creation_graphes(nom_graphes, titre, versions):
     plt.figure(figsize=(8, 5))
