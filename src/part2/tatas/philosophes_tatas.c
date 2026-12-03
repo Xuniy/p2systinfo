@@ -17,7 +17,7 @@ void* philosopher(void* arg) {
 
     for (int i = 0; i < CYCLES; i++) {
         if (id % 2 == 0) {
-            tatas_lock(&forks[left]);
+            tatas_lock(&forks[left]);//Même principe que la version avec mutex mais là on utilise nos fonctions tatas_lock et tatas_unlock
             tatas_lock(&forks[right]);
         } else {
             tatas_lock(&forks[right]);

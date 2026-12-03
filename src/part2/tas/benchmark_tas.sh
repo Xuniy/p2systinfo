@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BUILD_DIR="${1:-build/part2/tas}"
-OUTPUT_DIR="${2:-output/part2/tas}"
+BUILD_DIR="${1:-build/part2/tatas}"
+OUTPUT_DIR="${2:-output/part2/tatas}"
 THREADS=(2 4 8 16 32)
 REP=5
 mkdir -p "$OUTPUT_DIR"
@@ -43,7 +43,7 @@ run_benchmark() {
         done
     done 
 }
-run_benchmark "philosophes_tas" "one"
+run_benchmark "philosophes_tas" "one" #Même principe que le benchmark de la partie 1 mais là on teste les programmes avec nos implémentations TAS
 run_benchmark "producer_consumer_tas" "two"
 run_benchmark "reader_writer_tas" "two"
 

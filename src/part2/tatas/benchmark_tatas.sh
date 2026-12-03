@@ -43,7 +43,7 @@ run_benchmark() {
         done
     done 
 }
-run_benchmark "philosophes_tatas" "one"
+run_benchmark "philosophes_tatas" "one" #Même principe que le benchmark de la partie 1 mais là on teste les programmes avec nos implémentations TATAS
 run_benchmark "producer_consumer_tatas" "two"
 run_benchmark "reader_writer_tatas" "two"
 

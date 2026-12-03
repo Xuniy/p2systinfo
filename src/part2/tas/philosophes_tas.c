@@ -17,7 +17,7 @@ void* philosopher(void* arg) {
 
     for (int i = 0; i < CYCLES; i++) {
         if (id % 2 == 0) {
-            lock(&forks[left]);
+            lock(&forks[left]);//Même principe que la version avec mutex mais là on utilise nos fonctions lock et unlock
             lock(&forks[right]);
         } else {
             lock(&forks[right]);
